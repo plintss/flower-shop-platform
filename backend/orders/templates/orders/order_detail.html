@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ №{{ order.pk }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'orders:list' %}">← Назад к заказам</a>
+    <h1 style="color: #d63384;">Заказ №{{ order.pk }}</h1>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Доставка:</strong> {{ order.delivery_date }} с {{ order.delivery_time }} до 21:00</p>
+    <p><strong>Адрес:</strong> {{ order.address }}</p>
+    {% if order.postcard_text %}
+        <p><strong>Текст открытки:</strong> {{ order.postcard_text }}</p>
+    {% endif %}
+    
+    <h3>Состав заказа:</h3>
+    <ul>
+        {% for item in order.items.all %}
+            <li>{{ item.product.title }} × {{ item.quantity }} = {{ item.total }} ₽</li>
+        {% endfor %}
+    </ul>
+    <h3>Итого: {{ order.total_price }} ₽</h3>
+{% endblock %}

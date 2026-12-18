@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+    <h1 style="color: #d63384;">Ваша корзина</h1>
+
+    {% if lines %}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+                <tr style="background: #f1f1f1; text-align: left;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Товар</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Цена</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Кол-во</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in lines %}
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;">{{ line.product.title }}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">{{ line.product.price }} ₽</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">{{ line.quantity }}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">{{ line.total }} ₽</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>Итого: <span style="color: #28a745;">{{ total }} ₽</span></h3>
+        
+        <a href="{% url 'orders:checkout' %}" style="background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Оформить заказ</a>
+        <a href="{% url 'product_list' %}" style="background: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Продолжить покупки</a>
+
+    {% else %}
+        <p>Ваша корзина пуста. <a href="{% url 'product_list' %}">Перейти в каталог</a></p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Отчеты для менеджера{% endblock %}
+
+{% block content %}
+    <h1 style="color: #d63384;">Панель менеджера: Отчеты</h1>
+    <a href="{% url 'orders:reports_csv' %}" style="display: inline-block; background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">Скачать отчет в CSV</a>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <!-- Блок 1: Выручка по дням -->
+        <div style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 300px;">
+            <h3>Выручка по дням</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #f1f1f1;">
+                    <th style="padding: 5px; border: 1px solid #ddd;">Дата</th>
+                    <th style="padding: 5px; border: 1px solid #ddd;">Сумма</th>
+                </tr>
+                {% for item in revenue_by_day %}
+                <tr>
+                    <td style="padding: 5px; border: 1px solid #ddd;">{{ item.day|date:"d.m.Y" }}</td>
+                    <td style="padding: 5px; border: 1px solid #ddd;">{{ item.total }} ₽</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">Нет данных</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- Блок 2: Заказы по статусам -->
+        <div style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 300px;">
+            <h3>Заказы по статусам</h3>
+            <ul>
+                {% for item in orders_by_status %}
+                    <li>Статус: <strong>{{ item.status }}</strong> — {{ item.count }} шт.</li>
+                {% empty %}
+                    <li>Нет данных</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Блок 3: Топ-10 товаров -->
+        <div style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 300px;">
+            <h3>Топ-10 товаров</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #f1f1f1;">
+                    <th style="padding: 5px; border: 1px solid #ddd;">Товар</th>
+                    <th style="padding: 5px; border: 1px solid #ddd;">Выручка</th>
+                </tr>
+                {% for item in top_products %}
+                <tr>
+                    <td style="padding: 5px; border: 1px solid #ddd;">{{ item.product__title }}</td>
+                    <td style="padding: 5px; border: 1px solid #ddd;">{{ item.revenue }} ₽</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2">Нет данных</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+{% endblock %}

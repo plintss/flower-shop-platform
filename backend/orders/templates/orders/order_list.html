@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+    <h1 style="color: #d63384;">Мои заказы</h1>
+    {% if orders %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background: #f1f1f1;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Номер</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Дата доставки</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Статус</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Сумма</th>
+            </tr>
+            {% for order in orders %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;"><a href="{% url 'orders:detail' order.pk %}">Заказ №{{ order.pk }}</a></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ order.delivery_date }} в {{ order.delivery_time }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ order.get_status_display }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ order.total_price }} ₽</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>У вас пока нет заказов.</p>
+    {% endif %}
+{% endblock %}

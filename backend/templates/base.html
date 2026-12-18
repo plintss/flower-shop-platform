@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Цветочный магазин{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 0; padding: 0; }
+        .navbar { background-color: #d63384; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar-left { display: flex; gap: 20px; align-items: center; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; font-size: 1.1em; }
+        .navbar a:hover { text-decoration: underline; }
+        .navbar-right { display: flex; gap: 15px; align-items: center; color: white; }
+        .content { padding: 20px; }
+        .btn-logout { background: none; border: none; color: white; cursor: pointer; font-weight: bold; font-size: 1.1em; padding: 0; }
+        .btn-logout:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="{% url 'product_list' %}">Главная</a>
+            <a href="{% url 'cart:detail' %}">Корзина</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'orders:list' %}">Мои заказы</a> <!-- <-- добавили -->
+            {% endif %}
+        </div>
+        
+        <div class="navbar-right">
+            {% if user.is_authenticated %}
+                <span>Привет, {{ user.username }}!</span>
+                <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content">
+        {% block content %}
+        <!-- Сюда вставляется содержимое других страниц -->
+        {% endblock %}
+    </div>
+</body>
+</html>

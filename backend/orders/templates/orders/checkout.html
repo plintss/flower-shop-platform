@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+    <h1 style="color: #d63384;">Оформление заказа</h1>
+    <div style="display: flex; gap: 40px;">
+        <div style="flex: 2;">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" style="background: #d63384; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer;">Подтвердить заказ</button>
+            </form>
+        </div>
+        <div style="flex: 1; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3>Ваш заказ</h3>
+            <ul>
+                {% for line in lines %}
+                    <li>{{ line.product.title }} × {{ line.quantity }} = {{ line.total }} ₽</li>
+                {% endfor %}
+            </ul>
+            <hr>
+            <h3>Итого: {{ total }} ₽</h3>
+        </div>
+    </div>
+{% endblock %}
