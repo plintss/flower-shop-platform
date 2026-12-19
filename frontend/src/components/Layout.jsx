@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import ErrorBoundary from './ErrorBoundary.jsx'
 import Header from './Header.jsx'
 import { useCart } from '../context/CartContext.js'
 
@@ -15,7 +16,9 @@ function Layout() {
     <>
       <Header />
       <main className="layout">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
     </>
   )
