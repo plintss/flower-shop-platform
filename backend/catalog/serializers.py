@@ -33,3 +33,21 @@ class ProductSerializer(serializers.ModelSerializer):
             "status",
             "image",
         ]
+
+class ProductManagerSerializer(serializers.ModelSerializer):
+    category_name = serializers.CharField(source="category.name", read_only=True)
+
+    class Meta:
+        model = Product
+        fields = [
+            "id",
+            "title",
+            "category",
+            "category_name",
+            "occasions",
+            "description",
+            "price",
+            "stock",
+            "status",
+            "image",
+        ]

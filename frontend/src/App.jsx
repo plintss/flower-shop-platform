@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import RequireAuth from './components/RequireAuth.jsx'
+import RequireManager from './components/RequireManager.jsx'
+import ManagerLayout from './components/ManagerLayout.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import CartPage from './pages/CartPage.jsx'
@@ -9,11 +11,11 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import MyOrdersPage from './pages/MyOrdersPage.jsx'
 import OrderPage from './pages/OrderPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
-import './App.css'
 import ManagerOrdersPage from './pages/ManagerOrdersPage.jsx'
 import ManagerProductsPage from './pages/ManagerProductsPage.jsx'
 import ManagerReportsPage from './pages/ManagerReportsPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import './App.css'
 
 function App() {
   return (
@@ -24,13 +26,18 @@ function App() {
         <Route path="cart" element={<CartPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
-        <Route path="manager/orders" element={<ManagerOrdersPage />} />
-        <Route path="manager/products" element={<ManagerProductsPage />} />
-        <Route path="manager/reports" element={<ManagerReportsPage />} />
         <Route element={<RequireAuth />}>
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="orders" element={<MyOrdersPage />} />
           <Route path="orders/:orderId" element={<OrderPage />} />
+        </Route>
+        <Route element={<RequireManager />}>
+          <Route path="manager" element={<ManagerLayout />}>
+            <Route index element={<ManagerOrdersPage />} />
+            <Route path="orders" element={<ManagerOrdersPage />} />
+            <Route path="products" element={<ManagerProductsPage />} />
+            <Route path="reports" element={<ManagerReportsPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

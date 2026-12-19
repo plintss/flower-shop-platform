@@ -492,3 +492,140 @@ body {
   font-weight: 700;
   color: #b06a7a;
 }
+
+.skeleton {
+  min-height: 280px;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.2s infinite;
+}
+
+@keyframes skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.manager-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.manager-nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.manager-nav a {
+  text-decoration: none;
+  color: #555;
+}
+
+.manager-nav a.active {
+  color: #b06a7a;
+  font-weight: 700;
+}
+
+.manager-filter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.manager-filter label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.manager-filter select {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.manager-orders td {
+  vertical-align: top;
+  padding: 8px 6px;
+}
+
+.status-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.status-actions button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #b06a7a;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.status-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.manager-header button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #b06a7a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.manager-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.manager-orders button[type='button'] {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+  font-size: 12px;
+}

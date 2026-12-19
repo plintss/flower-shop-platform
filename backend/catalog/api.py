@@ -76,3 +76,7 @@ router.register("categories", CategoryViewSet, basename="category")
 router.register("occasions", OccasionViewSet, basename="occasion")
 router.register("products", ProductViewSet, basename="product")
 urlpatterns = router.urls
+
+from .manager_api import ProductManagerViewSet
+
+router.register("manager/products", ProductManagerViewSet, basename="manager-product")

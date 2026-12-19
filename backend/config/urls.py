@@ -1,24 +1,21 @@
-from django.contrib import admin
-from django.urls import path, include  
-from catalog import views  # <-- импортируем наши взгляды
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = [
-    path("admin/", admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),
-    path("", views.product_list, name="product_list"), # <-- главная страница
-]
+from catalog.manager_api import ProductManagerViewSet
+
+manager_router = DefaultRouter()
+manager_router.register("products", ProductManagerViewSet, basename="manager-product")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/catalog/", include("catalog.api")),
     path("api/auth/", include("accounts.api")),
+    path("api/manager/", include(manager_router.urls)),
     path("api/", include("orders.api")),
-    path("accounts/", include("django.contrib.auth.urls")),
-    path("cart/", include("cart.urls")), # <--- добавь эту строку
-    path("", views.product_list, name="product_list"),
-    path("orders/", include("orders.urls")),
+    # ... твои старые маршруты для сайта: "", "cart/", "orders/" и т.д.
 ]
 
 if settings.DEBUG:

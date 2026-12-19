@@ -20,8 +20,12 @@ function Header() {
         <NavLink to="/cart">
           {count > 0 ? `Корзина: ${count} шт. на ${formatPrice(total)}` : 'Корзина'}
         </NavLink>
+
         {user ? (
           <>
+            {user.is_manager && (
+              <NavLink to="/manager/orders">Кабинет менеджера</NavLink>
+            )}
             <NavLink to="/orders">Мои заказы</NavLink>
             <span className="nav-user">{user.username}</span>
             <button type="button" className="nav-logout" onClick={logout}>
