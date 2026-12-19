@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
@@ -31,6 +32,12 @@ urlpatterns = [
 
     # Заказы покупателя: /api/orders/, /api/orders/<id>/
     path("api/", include("orders.api")),
+
+    # Старые страницы сайта на шаблонах
+    path("orders/", include("orders.urls")),
+
+    # Заглушка для шаблонов старого сайта: {% url 'product_list' %}
+    path("", lambda request: HttpResponse("Каталог"), name="product_list"),
 ]
 
 if settings.DEBUG:
