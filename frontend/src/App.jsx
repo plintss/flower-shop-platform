@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import RequireAuth from './components/RequireAuth.jsx'
@@ -11,11 +12,12 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import MyOrdersPage from './pages/MyOrdersPage.jsx'
 import OrderPage from './pages/OrderPage.jsx'
-import ManagerOrdersPage from './pages/ManagerOrdersPage.jsx'
-import ManagerProductsPage from './pages/ManagerProductsPage.jsx'
-import ManagerReportsPage from './pages/ManagerReportsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import './App.css'
+
+const ManagerOrdersPage = lazy(() => import('./pages/ManagerOrdersPage.jsx'))
+const ManagerProductsPage = lazy(() => import('./pages/ManagerProductsPage.jsx'))
+const ManagerReportsPage = lazy(() => import('./pages/ManagerReportsPage.jsx'))
 
 function App() {
   return (
@@ -26,19 +28,57 @@ function App() {
         <Route path="cart" element={<CartPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
+
         <Route element={<RequireAuth />}>
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="orders" element={<MyOrdersPage />} />
           <Route path="orders/:orderId" element={<OrderPage />} />
         </Route>
+
         <Route element={<RequireManager />}>
-          <Route path="manager" element={<ManagerLayout />}>
-            <Route index element={<ManagerOrdersPage />} />
-            <Route path="orders" element={<ManagerOrdersPage />} />
-            <Route path="products" element={<ManagerProductsPage />} />
-            <Route path="reports" element={<ManagerReportsPage />} />
+          <Route
+            path="manager"
+            element={
+              <Suspense fallback={<p className="empty">Загрузка раздела…</p>}>
+                <ManagerLayout />
+              </Suspense>
+            }
+          >
+            <Route
+              index
+              element={
+                <Suspense fallback={<p className="empty">Загрузка…</p>}>
+                  <ManagerOrdersPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="orders"
+              element={
+                <Suspense fallback={<p className="empty">Загрузка…</p>}>
+                  <ManagerOrdersPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="products"
+              element={
+                <Suspense fallback={<p className="empty">Загрузка…</p>}>
+                  <ManagerProductsPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="reports"
+              element={
+                <Suspense fallback={<p className="empty">Загрузка…</p>}>
+                  <ManagerReportsPage />
+                </Suspense>
+              }
+            />
           </Route>
         </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
