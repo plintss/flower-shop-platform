@@ -15,7 +15,7 @@ urlpatterns = [
     path("api/auth/", include("accounts.api")),
     path("api/manager/", include(manager_router.urls)),
     path("api/", include("orders.api")),
-    # ... твои старые маршруты для сайта: "", "cart/", "orders/" и т.д.
+    path("api/manager/reports/", include("orders.reports_api")),
 ]
 
 if settings.DEBUG:
