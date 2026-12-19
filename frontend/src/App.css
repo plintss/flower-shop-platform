@@ -629,3 +629,100 @@ body {
   cursor: pointer;
   font-size: 12px;
 }
+
+.report-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.report-controls label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.report-controls input {
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.report-controls button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #b06a7a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.report-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.revenue-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 160px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.revenue-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 28px;
+  height: 100%;
+}
+
+.revenue-bar-fill {
+  width: 100%;
+  background: #b06a7a;
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+
+.revenue-bar-label {
+  font-size: 10px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.status-report {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.status-report li {
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.manager-orders th {
+  text-align: left;
+  padding: 6px 4px;
+}
+
+.manager-orders th button {
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}

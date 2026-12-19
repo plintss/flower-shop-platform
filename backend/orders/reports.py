@@ -1,6 +1,5 @@
 import csv
 from datetime import date, timedelta
-from decimal import Decimal
 
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
@@ -12,6 +11,13 @@ from rest_framework.views import APIView
 
 from accounts.permissions import IsManager
 from .models import Order
+
+
+STATUS_LABELS = {
+    "new": "Новый",
+    "done": "Выполнен",
+    "cancelled": "Отменён",
+}
 
 
 def parse_period(request):
@@ -99,24 +105,24 @@ class ReportExportView(APIView):
         date_from, date_to = parse_period(request)
         orders = orders_in_period(date_from, date_to).order_by("created_at")
 
-        response = HttpResponse(content_type="text/csv")
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
+        response.write("\ufeff")
         response["Content-Disposition"] = (
             f'attachment; filename="report-{date_from.isoformat()}-{date_to.isoformat()}.csv"'
         )
 
-        writer = csv.writer(response)
-        writer.writerow(["id", "created_at", "full_name", "status", "total_price"])
+        writer = csv.writer(response, delimiter=";")
+        writer.writerow(["№", "Дата", "Покупатель", "Статус", "Сумма"])
 
         for order in orders:
             writer.writerow(
                 [
                     order.pk,
-                    order.created_at.isoformat(),
+                    order.created_at.strftime("%d.%m.%Y %H:%M"),
                     order.full_name,
-                    order.status,
+                    STATUS_LABELS.get(order.status, order.status),
                     order.total_price,
                 ]
             )
 
         return response
-        
