@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { formatPrice } from '../utils/format.js'
 
-const dateFormat = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' })
-
 function formatDateInput(date) {
   return date.toISOString().slice(0, 10)
 }
