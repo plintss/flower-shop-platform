@@ -41,17 +41,19 @@
 | POST | `/api/auth/register/` | все | регистрация |
 | POST | `/api/auth/token/` | все | вход → access + refresh |
 | POST | `/api/auth/token/refresh/` | все | новый access |
-| GET | `/api/auth/me/` | вошедшие | пользователь + роль |
+| GET | `/api/auth/me/` | вошедшие | пользователь + роль (`is_manager`) |
 | GET | `/api/orders/` | покупатель | свои заказы |
 | POST | `/api/orders/` | покупатель | оформить заказ |
 | GET | `/api/orders/:id/` | владелец | заказ |
 | GET | `/api/manager/orders/` | менеджер | все заказы, фильтр по статусу |
-| PATCH | `/api/manager/orders/:id/status/` | менеджер | сменить статус |
+| POST | `/api/manager/orders/:id/status/` | менеджер | сменить статус |
 | GET | `/api/manager/products/` | менеджер | список товаров |
 | POST | `/api/manager/products/` | менеджер | создать товар |
 | PATCH | `/api/manager/products/:id/` | менеджер | изменить товар (multipart) |
 | GET | `/api/manager/reports/summary/?from=&to=` | менеджер | отчёт за период |
 | GET | `/api/manager/reports/export/?from=&to=` | менеджер | CSV |
+
+Параметры каталога: `?page=`, `?page_size=`, `?category=<slug>`, `?occasion=<slug>`, `?search=`, `?ordering=price|-price|title|-title`.
 
 ## Примеры JSON
 

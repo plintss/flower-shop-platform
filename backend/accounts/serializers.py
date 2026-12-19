@@ -7,10 +7,21 @@ User = get_user_model()
 
 
 class UserSerializer(serializers.ModelSerializer):
+    is_manager = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ["id", "username", "email", "first_name", "last_name"]
+        fields = [
+            "id",
+            "username",
+            "email",
+            "first_name",
+            "last_name",
+            "is_manager",
+        ]
 
+    def get_is_manager(self, obj):
+        return obj.is_superuser or obj.groups.filter(name="Менеджеры").exists()
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
