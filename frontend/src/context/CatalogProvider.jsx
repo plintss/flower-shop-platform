@@ -46,9 +46,7 @@ function CatalogProvider({ children }) {
   const value = { products, count, status, error, retry, setParams }
 
   return (
-    <CatalogContext.Provider value={value}>
-      {children}
-    </CatalogContext.Provider>
+    <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>
   )
 }
 

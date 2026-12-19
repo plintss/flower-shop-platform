@@ -14,7 +14,7 @@ export function setUnauthorizedHandler(handler) {
 }
 
 function buildHeaders(options, access) {
-  const headers = { ...(options?.headers ?? {}) }
+  const headers = { ...options?.headers }
   if (access) {
     headers.Authorization = `Bearer ${access}`
   }
@@ -136,8 +136,15 @@ export function fetchMe() {
   return request('/api/auth/me/')
 }
 
-export function fetchProducts() {
-  return request('/api/catalog/products/')
+export function fetchProducts(params = {}) {
+  const search = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null && value !== '') {
+      search.set(key, value)
+    }
+  }
+  const query = search.toString()
+  return request(`/api/catalog/products/${query ? `?${query}` : ''}`)
 }
 
 export function fetchProduct(id) {

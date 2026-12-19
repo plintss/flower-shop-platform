@@ -7,12 +7,6 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   timeStyle: 'short',
 })
 
-const STATUS_LABELS = {
-  new: 'Новый',
-  done: 'Выполнен',
-  cancelled: 'Отменён',
-}
-
 const ALLOWED_TRANSITIONS = {
   new: ['done', 'cancelled'],
   done: [],
