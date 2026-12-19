@@ -1,4 +1,5 @@
 from django.db.models import Q
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import permissions, viewsets
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.routers import DefaultRouter
@@ -8,23 +9,49 @@ from .serializers import CategorySerializer, OccasionSerializer, ProductSerializ
 
 
 class ProductPagination(PageNumberPagination):
-    page_size = 8
+    page_size = 12
     page_size_query_param = "page_size"
     max_page_size = 50
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="Список категорий",
+        description="Все категории товаров.",
+    ),
+    retrieve=extend_schema(summary="Категория по id"),
+)
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
     permission_classes = [permissions.AllowAny]
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="Список поводов",
+        description="Все поводы (праздники, события).",
+    ),
+    retrieve=extend_schema(summary="Повод по id"),
+)
 class OccasionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Occasion.objects.all()
     serializer_class = OccasionSerializer
     permission_classes = [permissions.AllowAny]
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="Список товаров",
+        description=(
+            "Постраничный каталог. Параметры: "
+            "?page=, ?page_size=, ?category=<slug>, ?occasion=<slug>, "
+            "?search= (без учёта регистра), "
+            "?ordering=price|-price|title|-title."
+        ),
+    ),
+    retrieve=extend_schema(summary="Товар по id"),
+)
 class ProductViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = ProductSerializer
     permission_classes = [permissions.AllowAny]
@@ -71,12 +98,9 @@ class ProductViewSet(viewsets.ReadOnlyModelViewSet):
 
         return queryset.distinct()
 
+
 router = DefaultRouter()
 router.register("categories", CategoryViewSet, basename="category")
 router.register("occasions", OccasionViewSet, basename="occasion")
 router.register("products", ProductViewSet, basename="product")
 urlpatterns = router.urls
-
-from .manager_api import ProductManagerViewSet
-
-router.register("manager/products", ProductManagerViewSet, basename="manager-product")

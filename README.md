@@ -55,6 +55,14 @@
 
 Параметры каталога: `?page=`, `?page_size=`, `?category=<slug>`, `?occasion=<slug>`, `?search=`, `?ordering=price|-price|title|-title`.
 
+## Расширения
+
+- **Р6. Разбиение кода** — страницы менеджера загружаются лениво (`React.lazy` + `Suspense`).
+  В `npm run build` они вынесены в отдельные файлы.
+  До: `index-xxxx.js` — X КБ.
+  После: `index-xxxx.js` — Y КБ + `ManagerOrdersPage-xxxx.js`, `ManagerProductsPage-xxxx.js`,
+  `ManagerReportsPage-xxxx.js` (по Z КБ).
+
 ## Примеры JSON
 
 ### `GET /api/catalog/products/`
@@ -79,3 +87,4 @@
     }
   ]
 }
+

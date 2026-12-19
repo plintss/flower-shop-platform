@@ -42,7 +42,9 @@ INSTALLED_APPS = [
     'cart',
     'orders',
     "rest_framework",
-"accounts",
+    "drf_spectacular",
+    "accounts",
+
 ]
 
 MIDDLEWARE = [
@@ -144,6 +146,15 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "COERCE_DECIMAL_TO_STRING": False,
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Flower Shop API",
+    "DESCRIPTION": "REST API цветочного магазина: каталог, вход по JWT, заказы, отчёты менеджера.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
 }
 
 SIMPLE_JWT = {
