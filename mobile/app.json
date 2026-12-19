@@ -22,7 +22,8 @@
       "package": "ru.dev.flowershopmobile"
     },
     "web": {
-      "output": "server",
+      "bundler": "metro",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
