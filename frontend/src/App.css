@@ -769,3 +769,110 @@ body {
   background: var(--bg);
   color: var(--text);
 }
+
+@media (max-width: 640px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 22px;
+    line-height: 1.2;
+    max-width: 100%;
+  }
+
+  .header-nav {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .header-nav a,
+  .header-nav span,
+  .header-nav button {
+    font-size: 14px;
+  }
+
+  .layout {
+    padding: 16px;
+    max-width: 100%;
+  }
+
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .details,
+  .cart,
+  .checkout,
+  .order-page,
+  .manager-layout {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .details {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .manager-orders,
+  .order-items {
+    min-width: 560px;
+  }
+
+  .report-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .manager-nav {
+    flex-wrap: wrap;
+  }
+
+  .revenue-chart {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .status-report {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.card {
+  min-width: 0;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: var(--border);
+}
+
+.product-image {
+  display: block;
+  max-width: 360px;
+  width: 100%;
+  margin: 12px 0;
+  border-radius: 8px;
+}
