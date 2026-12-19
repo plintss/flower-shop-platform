@@ -10,3 +10,6 @@
 мобильный клиент
 
 ## Стек
+Backend (сервер): Python, Django, Django REST Framework
+Документация API: Swagger
+Frontend (сайт): React
