@@ -1,4 +1,4 @@
-# Flower Shop Platform
+# Flower Shop Platform - цветочный магазин
 
 Платформа цветочного магазина: **React SPA + Django REST API**.
 
