@@ -1,11 +1,13 @@
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '../context/AuthContext.js'
 import { useCart } from '../context/CartContext.js'
+import { useTheme } from '../context/ThemeContext.js'
 import { formatPrice } from '../utils/format.js'
 
 function Header() {
   const { count, total } = useCart()
   const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <header className="header">
@@ -20,6 +22,15 @@ function Header() {
         <NavLink to="/cart">
           {count > 0 ? `Корзина: ${count} шт. на ${formatPrice(total)}` : 'Корзина'}
         </NavLink>
+
+        <button
+          type="button"
+          className="nav-theme"
+          onClick={toggleTheme}
+          title="Переключить тему"
+        >
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
 
         {user ? (
           <>
