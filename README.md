@@ -258,3 +258,51 @@ npm run build
 
 ## Автор
 Глоба Полина, группа ПИ402
+
+
+## Мобильный клиент (Expo)
+
+В папке `mobile/` — мобильный клиент на Expo (React Native) к тому же API Django.
+
+### Что реализовано
+- Каталог с поиском и чипсами категорий (`FlatList`).
+- Карточка товара.
+- Корзина (AsyncStorage), оформление заказа.
+- Вход/регистрация по JWT (`expo-secure-store`).
+- «Мои заказы» и экран заказа.
+- Маска телефона (`+7 XXX XXX-XX-XX`) и даты (`ДД.ММ.ГГГГ`).
+
+### Запуск
+
+1. Django:
+   ```powershell
+   cd backend
+   venv\Scripts\Activate.ps1
+   python manage.py runserver 0.0.0.0:8000
+   ```
+2. Metro:
+   ```powershell
+   cd mobile
+   npx expo start -c
+   ```
+3. Открыть в Safari на телефоне: `http://192.168.1.208:8081`
+   или в Expo Go по QR (`npx expo login` + тот же аккаунт в Expo Go).
+
+### Настройки
+- `backend/config/settings.py`:
+  `ALLOWED_HOSTS = ["localhost", "127.0.0.1", "192.168.1.208"]`,
+  `CORS_ALLOWED_ORIGINS = ["http://192.168.1.208:8081", "http://localhost:8081"]`.
+- `mobile/src/config.js`: `API_URL = 'http://192.168.1.208:8000'`.
+
+### Как узнать IP компьютера
+```powershell
+ipconfig
+```
+Нужен «IPv4-адрес» у адаптера **Беспроводная сеть Wi-Fi** (у нас `192.168.1.208`).
+`192.168.56.1` — виртуальный адаптер, он не подходит.
+
+### Демо-пользователи
+| Роль | Логин | Пароль |
+|---|---|---|
+| Покупатель | `anna` | `test-pass-123` |
+| Менеджер | `manager` | `manager-pass-123` |
