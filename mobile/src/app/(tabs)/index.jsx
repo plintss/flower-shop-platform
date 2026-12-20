@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
-import ProductCard from '../components/ProductCard.jsx'
-import ScreenMessage from '../components/ScreenMessage.jsx'
-import { useCart } from '../context/CartContext.js'
-import { useCatalog } from '../context/CatalogContext.js'
-import { colors } from '../theme.js'
+import ProductCard from '../../components/ProductCard.jsx'
+import ScreenMessage from '../../components/ScreenMessage.jsx'
+import { useCart } from '../../context/CartContext.js'
+import { useCatalog } from '../../context/CatalogContext.js'
+import { colors } from '../../theme.js'
 
 export default function CatalogScreen() {
   const router = useRouter()

@@ -11,7 +11,8 @@ export default function RootLayout() {
         <CartProvider>
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerBackTitle: 'Назад' }}>
-            <Stack.Screen name="index" options={{ title: 'Каталог' }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="product/[id]" options={{ title: 'Товар' }} />
           </Stack>
         </CartProvider>
       </CatalogProvider>
